@@ -2,6 +2,14 @@
 
 All notable changes to this integration are listed here, newest first. Releases are also on the [GitHub releases page](https://github.com/SEspe/smarthomesec_ha/releases).
 
+## 0.1.28
+
+No change to the integration's behaviour. Test and CI maintenance only.
+
+- **Test harness pinned.** `pytest-homeassistant-custom-component` is pinned per Python version (3.13: 0.13.316, 3.14: 0.13.375), so a new upstream release cannot break CI unannounced. (PR #67)
+- **Python 3.14 tests:** `habluetooth` is held below 10, because 10.x removed `recover_adapter`, which the test plugin patches. (PR #67)
+- **Dependabot** checks pip and GitHub Actions weekly; each update arrives as a PR that runs the full matrix before merge. (PR #67)
+
 ## 0.1.27
 
 Changes requested in the hacs/default review.
