@@ -1,7 +1,16 @@
 # Test dependencies for the SmartHomeSec Home Assistant integration.
 # Home Assistant itself (plus requests/certifi) is pulled in transitively by
 # pytest-homeassistant-custom-component, which pins a matching HA version.
-pytest-homeassistant-custom-component
+# Pinned to the versions the CI matrix last passed with (Home Assistant 2026.2
+# on Python 3.13, current HA on 3.14). Bump with Dependabot, or by hand after
+# a green run. An unpinned harness let habluetooth 10.x break every test in the
+# sister Yale Doorman repo (2026-12-27).
+pytest-homeassistant-custom-component==0.13.316; python_version < "3.14"
+pytest-homeassistant-custom-component==0.13.375; python_version >= "3.14"
+# habluetooth 10.x removed recover_adapter, which the harness's test plugin
+# patches, so every test errored at setup on Python 3.14 (PR #67, 2026-12-27).
+# Same pin as the Yale Doorman repo. Remove once the harness supports 10.x.
+habluetooth>=9,<10; python_version >= "3.14"
 pytest-cov
 
 # Runtime dependency of the integration, declared in manifest.json

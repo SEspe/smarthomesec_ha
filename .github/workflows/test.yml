@@ -13,11 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # pytest-homeassistant-custom-component is unpinned, so each Python
-        # version gets the newest Home Assistant that supports it: 3.13 ->
-        # 2026.2, 3.14 -> current. Without 3.14, CI never ran against a
-        # current HA (found 2026-10-12, async_timeout). Python 3.12 is no
-        # longer tested: HA 2026.1 requires Python 3.13.
+        # The harness is pinned per Python version in requirements_test.txt
+        # (3.13 -> HA 2026.2, 3.14 -> current HA). Bump the pins through
+        # Dependabot or by hand after a green run. Without 3.14, CI never ran
+        # against a current HA (found 2026-10-12, async_timeout). Python 3.12
+        # is no longer tested: HA 2026.1 requires Python 3.13.
         python-version: ["3.13", "3.14"]
         ha: [newest]
         include:
