@@ -35,6 +35,7 @@
 
 ## Done
 
+- **Release 0.1.28** (PR #67 for the test harness pin, `habluetooth<10` on Python 3.14, Dependabot for pip and Actions). Test-only; no behaviour change. Context: the same `habluetooth` 10.x break hit the Yale Doorman repo on 2026-12-27.
 - **Minimum HA 2026.1.0** (PR #34). CI minimum job on Python 3.13. Python 3.12 dropped.
 - **Release 0.1.22** (`a5f0aca`, tag `0.1.22`). Requires HA 2026.1.0 or newer.
 - **Credits section** in the README (PR #35).
